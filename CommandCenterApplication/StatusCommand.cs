@@ -9,9 +9,11 @@ namespace CommandCenterApplication
     public class StatusCommand : ICommand
     {
         public string Name => "status";
-        public void Execute(CommandCenter center)
+        public Task Execute(CommandCenter center)
         {
             center.ShowStatus();
+            return Task.CompletedTask;
+
         }
     }
 }

@@ -9,9 +9,10 @@ namespace CommandCenterApplication
     public class ExitCommand : ICommand
     {
         public string Name => "exit";
-        public void Execute(CommandCenter center)
+        public Task Execute(CommandCenter center)
         {
             center.Shutdown();
+            return Task.CompletedTask;
         }
     }
 }

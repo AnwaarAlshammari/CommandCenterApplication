@@ -10,9 +10,11 @@ namespace CommandCenterApplication
     {
         public string Name => "set_name";
 
-        public void Execute(CommandCenter center)
+        public Task Execute(CommandCenter center)
         {
             center.ChangeUserName();
+            return Task.CompletedTask;
+
         }
     }
 }

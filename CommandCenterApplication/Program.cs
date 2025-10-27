@@ -11,10 +11,10 @@ namespace CommandCenterApplication
 {
     public class Program
     {
-        static void Main(string[] args)
+        static async Task Main(string[] args)
         {
-            CommandCenter center = new CommandCenter();
-            center.Run();
+            var center = new CommandCenter();
+            await center.RunAsync();
         }
     }
 }

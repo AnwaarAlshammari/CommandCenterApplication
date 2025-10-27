@@ -8,10 +8,11 @@ namespace CommandCenterApplication
 {
     public class HelpCommand : ICommand
     {
-        public string Name => "help";
-        public void Execute(CommandCenter center) 
+        public string Name => "Help";
+        public Task Execute(CommandCenter center) 
         {
             center.ShowHelp();
+            return Task.CompletedTask;
         }
     }
 }

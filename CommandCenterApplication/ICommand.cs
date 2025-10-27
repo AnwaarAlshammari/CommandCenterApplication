@@ -9,6 +9,6 @@ namespace CommandCenterApplication
     public interface ICommand
     {
         string Name {get;}
-        void Execute(CommandCenter center);
+        Task Execute(CommandCenter center);
     }
 }
