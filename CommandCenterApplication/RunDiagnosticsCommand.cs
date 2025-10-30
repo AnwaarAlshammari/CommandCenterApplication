@@ -11,16 +11,17 @@ namespace CommandCenterApplication
     public string Name => "Diagnostics";
     public async Task Execute(CommandCenter center)
         {
-            Console.WriteLine("-------------------------------------------");
-            Console.WriteLine("     System Diagnostics In Prograss...     ");
-            Console.WriteLine("               Please Wait...              ");
-            Console.WriteLine("-------------------------------------------");
-            await Task.Delay(5000);
-            Console.WriteLine("    Diagnostics Completeted Successfully.  ");
-            Console.WriteLine("       All System Are Operational.         ");
-            Console.WriteLine("-------------------------------------------");
-            Console.WriteLine();
+            Printer.DashLine();
+            Printer.PrintLine("     System Diagnostics In Prograss...     ");
+            Printer.PrintLine("               Please Wait...              ");
+            Printer.DashLine();
 
+            await Task.Delay(5000);
+
+            Printer.PrintLine("    Diagnostics Completeted Successfully.  ");
+            Printer.PrintLine("       All System Are Operational.         ");
+            Printer.DashLine();
+            Printer.Blank();
         }
     }
 }

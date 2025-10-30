@@ -14,21 +14,19 @@ namespace CommandCenterApplication
         {
             if (center.CommandHistory.Count == 0)
             {
-                Console.WriteLine("The History Is Empty");
+                Printer.Frame("The History Is Empty");
                 return Task.CompletedTask;
             }
-            Console.WriteLine("-------------------------------------------");
-            Console.WriteLine("           The Command History:            ");
-            Console.WriteLine("-------------------------------------------");
+            Printer.Frame("           The Command History:            ");
 
             int i = 1;
             foreach (var cmd in center.CommandHistory)
             {
-                Console.WriteLine($"{i}- {cmd}");
+                Printer.PrintLine($"{i}- {cmd}");
                 i++;
             }
-            Console.WriteLine();
-            Console.WriteLine("-------------------------------------------");
+            Printer.Blank();
+            Printer.DashLine();
             return Task.CompletedTask;
 
         }

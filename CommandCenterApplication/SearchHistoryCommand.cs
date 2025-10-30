@@ -11,17 +11,13 @@ namespace CommandCenterApplication
         public string Name => "Search";
         public Task Execute(CommandCenter center)
         {
-            Console.WriteLine("---------------------------------------------");
-            Console.WriteLine("            Enter Search Term:               ");
-            Console.WriteLine("---------------------------------------------");
+            Printer.Frame("            Enter Search Term:               ");
             string term = Console.ReadLine();
 
             if (string.IsNullOrWhiteSpace(term))
 
             {
-                Console.WriteLine("--------------------------------------------");
-                Console.WriteLine("       Search Term Cannot Be Empty !        ");
-                Console.WriteLine("--------------------------------------------");
+                Printer.Frame("       Search Term Cannot Be Empty !        ");
                 return Task.CompletedTask;
             }
 
@@ -32,26 +28,22 @@ namespace CommandCenterApplication
 
             if (results.Count == 0)
             {
-                Console.WriteLine("----------------------------------------------");
-                Console.WriteLine($"    NO Matching Entries Found For '{term}'  ");
-                Console.WriteLine("----------------------------------------------");
+                Printer.Frame($"    NO Matching Entries Found For '{term}'  ");
                 return Task.CompletedTask; 
             }
             string matchText = results.Count == 1 ? "match" : "matches";
-            Console.WriteLine("----------------------------------------------");
-            Console.WriteLine($"   The Search Results:  ({results.Count} {(matchText)} found) ");
-            Console.WriteLine("----------------------------------------------");
+            Printer.Frame($"   The Search Results:  ({results.Count} {(matchText)} found) ");
+
             int index = 1;
             foreach (var r in results)
                 {
-                Console.WriteLine($"{index}- {r}");
+                Printer.PrintLine($"{index}- {r}");
                 index++;
                  }
-            Console.WriteLine("----------------------------------------------");
-            Console.WriteLine();
+            Printer.DashLine();
+            Printer.Blank();
 
             return Task.CompletedTask;
-
         }
     }
 }

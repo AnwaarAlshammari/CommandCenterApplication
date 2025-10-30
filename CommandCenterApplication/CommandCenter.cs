@@ -37,16 +37,16 @@ namespace CommandCenterApplication
         }
         public async Task RunAsync()
         {
-            Console.WriteLine();
-            Console.WriteLine("====== Welcome To The Command Center ====== ");
-            Console.WriteLine(" System Is Ready to Receive Your Commands :)  ");
-            Console.WriteLine("============================================");
-            Console.WriteLine();
-            Console.WriteLine("Type 'Help' To See All The Available Commands.");
+            Printer.Blank();
+            Printer.PrintLine("====== Welcome To The Command Center ====== ");
+            Printer.PrintLine(" System Is Ready to Receive Your Commands :)  ");
+            Printer.PrintLine("============================================");
+            Printer.Blank();
+            Printer.PrintLine("Type 'Help' To See All The Available Commands.");
 
             while (IsOperational)
             {
-                Console.Write($"{UserName}> ");
+                Printer.PrintInLine($"{UserName}> ");
                 string input = Console.ReadLine();
 
                 if (string.IsNullOrEmpty(input)) 
@@ -73,67 +73,48 @@ namespace CommandCenterApplication
 
         public void ShowHelp()
         {
-            Console.WriteLine();
-            Console.WriteLine("-------------------------------------------");
-            Console.WriteLine("-------------------------------------------");
-            Console.WriteLine("         The Available Commands:           ");
-            Console.WriteLine("-------------------------------------------");
-
+            Printer.Frame("            The Available Commands:          ");
 
             foreach (var kv in _commands)
-                Console.WriteLine($" - {kv.Key}");
-            Console.WriteLine("-------------------------------------------");
-            Console.WriteLine("-------------------------------------------");
-
-            Console.WriteLine();
+            Console.WriteLine($" - {kv.Key}");
+            Printer.DashLine();
+            Printer.Blank();
         }
         public void ChangeUserName()
         {
             while (true)
             {
-                Console.WriteLine("-------------------------------------------");
-                Console.WriteLine("           Enter a New Username:           ");
-                Console.WriteLine("-------------------------------------------");
+                Printer.Frame("           Enter a New Username:           ");
                 string newName = Console.ReadLine();
+
                 if (string.IsNullOrEmpty(newName))
                 {
-                    Console.WriteLine("-------------------------------------------");
-                    Console.WriteLine("        Username Cannot Be Empty!");
-                    Console.WriteLine("    Try Entering a Valid Username Again..  ");
+                    Printer.PrintLine("        Username Cannot Be Empty!              ");
+                    Printer.PrintLine("    Try Entering a Valid Username Again..      ");
+                    Printer.Blank();
                     continue;
                 }
-                newName = newName.Trim();
+                newName = newName.Trim(); 
                 UserName = newName;
-                Console.WriteLine();
-                Console.WriteLine("---------------------------------------------------------------------");
-                Console.WriteLine("       Awesome! Your Username Has Been Successfully Updated to       ");
-                Console.WriteLine("                           '" + newName + "'");
-                Console.WriteLine("---------------------------------------------------------------------");
-
+                Printer.Blank();
+                Printer.Frame($" Your Username Has Been Updated To: {newName}");
                 break;
             }
         }
         public void ShowStatus()
         {
-            Console.WriteLine();
-            Console.WriteLine("--------------------------- ");
-            Console.WriteLine("----- System Status ------- ");
-            Console.WriteLine("--------------------------- ");
-            Console.WriteLine($"Username:   {UserName}");
-            Console.WriteLine($"Operational Status:  {IsOperational}");
-            Console.WriteLine($"Commands Processed:   {CommandsProcessed}");
-            Console.WriteLine("---------------------------");
-            Console.WriteLine("--------------------------- ");
-
+            Printer.Frame("           The System Status:  ");
+            Printer.KeyValue("Username", UserName);
+            Printer.KeyValue("Operational Status", IsOperational);
+            Printer.KeyValue("Commands Processed", CommandsProcessed);
+            Printer.DashLine();
+            Printer.Blank();
         }
         public void Shutdown()
         {
-            Console.WriteLine();
-            Console.WriteLine("----------------------------------------------");
-            Console.WriteLine("           System Shutting Down...            ");
-            Console.WriteLine("    Thank you For Using The Command Center :) ");
-            Console.WriteLine("----------------------------------------------");
-
+            Printer.Frame("           System Shutting Down...            ");
+            Printer.PrintLine("  Thank you For Using The Command Center :) ");
+            Printer.PrintLine();
             IsOperational = false;
         }
     }
